@@ -2,6 +2,10 @@
 
 BoliHisab is a voice-first udhaar khata for Indian kirana shops. It maintains customers and permanent credit/repayment history in SQLite, calculates balances from transactions, and requires explicit confirmation before saving a transaction.
 
+## Live Demo
+
+https://bolihisab.onrender.com
+
 ## Features
 
 - Database-backed dashboard
