@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ customer.name }} — BoliHisab{% endblock %}
+{% block content %}
+<section class="page">
+  <div class="profile-header"><div class="profile-name"><span class="avatar large">{{ customer.name[0]|upper }}</span><div><p class="eyebrow">Customer profile</p><h1>{{ customer.name }}</h1><small>{{ customer.phone or 'No phone number' }}</small></div></div><a class="button secondary" href="/customers">All customers</a></div>
+  <div class="profile-stats"><article><span>Total credit</span><strong>{{ credit|rupees }}</strong></article><article><span>Repayments</span><strong>{{ repayment|rupees }}</strong></article><article class="balance"><span>Current balance</span><strong>{{ balance|rupees }}</strong></article></div>
+  <section class="manual-panel profile-command"><form id="profileCommandForm" class="command-form"><label for="profileCommandText">Record a transaction</label><div><input id="profileCommandText" placeholder="Paid 100 rupees or add 200 rupees" autocomplete="off"><button class="button secondary" type="submit">Review</button></div></form></section>
+  <section class="panel history-panel"><div class="panel-heading"><div><p class="eyebrow">Ledger</p><h2>Transaction history</h2></div></div>{% if history %}<div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Description</th></tr></thead><tbody>{% for row in history %}<tr><td>{{ row.created_at }}</td><td><span class="badge {{ row.transaction_type }}">{{ 'Credit' if row.transaction_type=='credit' else 'Repayment' }}</span></td><td class="amount {{ row.transaction_type }}">{{ '+' if row.transaction_type=='credit' else '-' }}{{ row.amount_paise|rupees }}</td><td>{{ row.description }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><strong>No transactions</strong><p>Transactions for this customer will appear here.</p></div>{% endif %}</section>
+</section>
+{% endblock %}

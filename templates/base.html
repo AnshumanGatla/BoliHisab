@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}BoliHisab{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/voice.js') }}" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">BH</span><span><strong>BoliHisab</strong><small>आपकी दूकान की हिसाब</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="/" class="nav-link" data-page="dashboard">Dashboard</a>
+      <a href="/customers" class="nav-link" data-page="customers">Customers</a>
+      <a href="/transactions" class="nav-link" data-page="transactions">Transactions</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="menu-button" id="menuButton" aria-label="Open menu">☰</button><div id="pageTitle">BoliHisab</div><div class="store-status"><span></span> Local ledger</div></header>
+    {% block content %}{% endblock %}
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

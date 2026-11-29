@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — BoliHisab{% endblock %}
+{% block content %}
+<section class="page dashboard-page">
+  <div class="page-heading"><div><p class="eyebrow">आज का हिसाब</p><h1>Dashboard</h1></div><a class="button primary" href="/customers">+ Add customer</a></div>
+  <div class="metrics">
+    <article><span>Outstanding credit</span><strong>{{ total|rupees }}</strong></article>
+    <article><span>Total customers</span><strong>{{ customers }}</strong></article>
+    <article><span>Transactions</span><strong>{{ transactions }}</strong></article>
+    <article><span>Today's entries</span><strong>{{ today }}</strong></article>
+  </div>
+
+  <section class="voice-panel" id="voicePanel">
+    <div class="voice-copy"><p class="eyebrow">Voice assistant</p><h2>Bol kar हिसाब likhein</h2><p id="voiceHelp">Choose Hindi or English, then tap the microphone.</p></div>
+    <div class="voice-control">
+      <select id="voiceLanguage" aria-label="Voice language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option></select>
+      <button class="mic-button" id="micButton" type="button" aria-label="Start voice input"><span class="mic-icon"></span></button>
+      <div id="voiceState" class="voice-state">Ready</div>
+    </div>
+  </section>
+
+  <section class="conversation-panel" id="conversationPanel" aria-label="Voice conversation">
+    <div class="conversation-heading"><div><p class="eyebrow">Conversation</p><h3>BoliHisab Assistant</h3></div><button type="button" class="text-link conversation-clear" id="clearConversation">Clear</button></div>
+    <div class="conversation-messages" id="conversationMessages"><div class="message assistant"><span class="message-avatar">BH</span><p>Namaste! Customer ka balance, udhaar, jama ya today's summary pooch sakte hain.</p></div></div>
+  </section>
+
+  <section class="manual-panel">
+    <form id="commandForm" class="command-form">
+      <label for="commandText">Or type a command</label>
+      <div><input id="commandText" name="text" placeholder="Ramesh paid 100 rupees" autocomplete="off"><button class="button secondary" type="submit">Interpret</button></div>
+    </form>
+    <div id="recognizedText" class="recognized-text" hidden></div>
+  </section>
+
+  <div id="confirmationPanel" class="confirmation-panel" hidden>
+    <p class="eyebrow">Awaiting confirmation</p><h3 id="confirmationTitle"></h3>
+    <div class="balance-change"><div><span>Previous balance</span><strong id="previousBalance"></strong></div><div class="arrow">→</div><div><span>Updated balance</span><strong id="updatedBalance"></strong></div></div>
+    <div class="actions"><button id="cancelTransaction" class="button secondary" type="button">Cancel</button><button id="confirmTransaction" class="button primary" type="button">Confirm & save</button></div>
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="panel"><div class="panel-heading"><div><p class="eyebrow">Recent activity</p><h2>Transactions</h2></div><a href="/transactions">View all</a></div>
+      {% if recent %}<div class="activity-list">{% for row in recent %}<a class="activity" href="/customers/{{ row.customer_id }}"><span class="activity-dot {{ row.transaction_type }}"></span><div><strong>{{ row.name }}</strong><small>{{ row.description }} · {{ row.created_at[11:16] }}</small></div><b class="{{ row.transaction_type }}">{{ '+' if row.transaction_type=='credit' else '-' }}{{ row.amount_paise|rupees }}</b></a>{% endfor %}</div>
+      {% else %}<div class="empty-state"><strong>No transactions yet</strong><p>Add a customer and record the first entry.</p></div>{% endif %}
+    </section>
+    <section class="panel"><div class="panel-heading"><div><p class="eyebrow">Accounts due</p><h2>Pending customers</h2></div></div>
+      {% if outstanding %}<div class="customer-list">{% for row in outstanding %}<a href="/customers/{{ row.id }}"><span class="avatar">{{ row.name[0]|upper }}</span><div><strong>{{ row.name }}</strong><small>{{ row.phone or 'No phone number' }}</small></div><b>{{ row.balance|rupees }}</b></a>{% endfor %}</div>
+      {% else %}<div class="empty-state"><strong>No outstanding balances</strong><p>All customer accounts are settled.</p></div>{% endif %}
+    </section>
+  </div>
+</section>
+{% endblock %}

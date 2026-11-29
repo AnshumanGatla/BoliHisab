@@ -1,0 +1,13 @@
+\.git
+.gitignore
+.env
+*.db
+instance/*.db*
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+submission/
+*.db-journal
+*.tmp

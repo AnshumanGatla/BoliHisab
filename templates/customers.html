@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Customers — BoliHisab{% endblock %}
+{% block content %}
+<section class="page">
+  <div class="page-heading"><div><p class="eyebrow">Accounts</p><h1>Customers</h1></div><button class="button primary" id="openCustomerModal" type="button">+ Add customer</button></div>
+  <form class="search-bar" method="get"><input name="q" value="{{ query }}" placeholder="Search name or phone"><button class="button secondary" type="submit">Search</button></form>
+  {% if customers %}<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Outstanding</th><th></th></tr></thead><tbody>
+    {% for row in customers %}<tr><td><span class="avatar small">{{ row.name[0]|upper }}</span><strong>{{ row.name }}</strong></td><td>{{ row.phone or '—' }}</td><td class="amount">{{ row.balance|rupees }}</td><td><a class="text-link" href="/customers/{{ row.id }}">Open</a></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty-state large"><strong>{{ 'No customers match your search' if query else 'No customers yet' }}</strong><p>{{ 'Try another name or phone number.' if query else 'Add the first customer to begin recording credit.' }}</p></div>{% endif %}
+</section>
+<div class="modal" id="customerModal" hidden><div class="modal-card"><button class="modal-close" id="closeCustomerModal" type="button" aria-label="Close">×</button><p class="eyebrow">New account</p><h2>Add customer</h2><form id="customerForm"><label>Name<input name="name" required maxlength="100"></label><label>Phone <span>(optional)</span><input name="phone" maxlength="30" inputmode="tel"></label><div class="actions"><button class="button secondary" id="cancelCustomerModal" type="button">Cancel</button><button class="button primary" type="submit">Create customer</button></div></form></div></div>
+{% endblock %}

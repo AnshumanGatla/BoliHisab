@@ -1,0 +1,15 @@
+services:
+  bolihisab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_PATH: /app/instance/bolihisab.db
+    volumes:
+      - bolihisab_data:/app/instance
+    restart: unless-stopped
+
+volumes:
+  bolihisab_data:

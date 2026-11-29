@@ -1,0 +1,127 @@
+# BoliHisab
+
+BoliHisab is a voice-first udhaar khata for Indian kirana shops. It maintains customers and permanent credit/repayment history in SQLite, calculates balances from transactions, and requires explicit confirmation before saving a transaction.
+
+## Features
+
+- Database-backed dashboard
+- Customer creation, search, profiles, and balances
+- Credit and repayment transactions
+- Confirmation showing previous and updated balance
+- Transaction history and filters
+- Browser Web Speech API support for Hindi and English
+- Manual text-command fallback
+- Duplicate customer and duplicate submission protection
+- Oversized repayment validation
+- Responsive desktop and mobile interface
+- Docker Compose deployment with persistent SQLite volume
+
+## Technology
+
+- Python Flask
+- SQLite
+- HTML5, CSS3, JavaScript
+- Browser Web Speech API
+- Docker and Docker Compose
+
+## Run locally
+
+Requirements: Python 3.11 or newer and pip.
+
+```powershell
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Open http://localhost:3000.
+
+No API key or `.env` file is required. The SQLite database is stored at `instance/bolihisab.db` by default.
+
+## Run with Docker
+
+```powershell
+docker compose up --build
+```
+
+Open http://localhost:3000. Docker Compose stores SQLite data in the `bolihisab_data` named volume.
+
+## Tests
+
+```powershell
+python -m pytest -q
+```
+
+The tests use isolated temporary SQLite databases and do not overwrite the working ledger.
+
+## Voice usage
+
+Supported Chrome and Edge browser builds may use the Web Speech API. Allow microphone access and choose English or Hindi. Recognition availability, permission handling, and accuracy vary by browser and device.
+
+Manual command examples:
+
+- `Add 200 rupees to Ramesh`
+- `Ramesh paid 100 rupees`
+- `How much does Ramesh owe?`
+- `Ramesh ke naam 200 rupaye udhaar likho`
+- `Ramesh ne 100 rupaye diye`
+
+The text command field is always available.
+
+## Two-way voice assistant
+
+On supported Chrome or Edge browsers, BoliHisab shows a conversation history, speaks assistant replies, asks for confirmation, and accepts spoken `Haan` or `Yes` to save and `Nahi` or `No` to cancel. It also supports English and Hindi balance, daily-summary and pending-customer queries.
+
+Browser SpeechRecognition and speechSynthesis are not identical to Siri or a paid AI assistant. Recognition accuracy, language, network availability and microphone support vary. The manual typing fallback performs the same confirmed financial workflow.
+
+## Real conversational AI
+
+BoliHisab can use an OpenAI-compatible chat-completions API for Hindi, English and Hinglish intent understanding. Set `OPENAI_API_KEY` before starting:
+
+```powershell
+$env:OPENAI_API_KEY='your-api-key'
+$env:OPENAI_MODEL='gpt-4o-mini'
+python app.py
+```
+
+Optional: set `OPENAI_BASE_URL` for an OpenAI-compatible provider. The browser never receives the API key. No key is hardcoded.
+
+If no key is configured, the app clearly reports `ai_available: false` and uses the existing local command parser as a fallback. AI failures never execute financial changes automatically.
+
+## Data model
+
+- `customers`: id, name, phone, created_at
+- `transactions`: id, customer_id, credit/repayment type, integer amount in paise, description, request id, created_at
+
+Balances are calculated from transaction history. The application uses SQLite transactions and unique idempotency keys to reduce duplicate writes. Repayments above an account’s outstanding balance are rejected.
+
+## Project structure
+
+```text
+app.py
+config.py
+database.py
+requirements.txt
+Dockerfile
+docker-compose.yml
+templates/
+static/css/style.css
+static/js/app.js
+static/js/voice.js
+tests/test_app.py
+submission/
+```
+
+## Known limitations
+
+- Voice recognition is browser-dependent and may not support every Indian accent or phrase.
+- The application does not perform reverse correction entries or export statements yet.
+- A single SQLite database is suitable for a local shop or demo, not distributed multi-server deployment.
+- Browser speech synthesis availability also varies.
+
+## Public repository safety
+
+Do not commit `.env`, `*.db`, database backups, virtual environments, or test data containing real personal information. The `.gitignore` and `.dockerignore` exclude these files.
+
+## Screenshots
+
+Add genuine application screenshots to this section after running the application locally. Do not use mock or simulated screenshots.
