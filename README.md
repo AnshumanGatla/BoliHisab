@@ -2,9 +2,10 @@
 
 BoliHisab is a voice-first udhaar khata for Indian kirana shops. It maintains customers and permanent credit/repayment history in SQLite, calculates balances from transactions, and requires explicit confirmation before saving a transaction.
 
-## Live Demo
+Project Links
 
-https://bolihisab.onrender.com
+- Live Demo URL:  https://bolihisab.onrender.com/
+- Demo Video (YouTube): https://youtu.be/YzgMb9UvVog
 
 ## Features
 
@@ -61,12 +62,18 @@ The tests use isolated temporary SQLite databases and do not overwrite the worki
 
 Supported Chrome and Edge browser builds may use the Web Speech API. Allow microphone access and choose English or Hindi. Recognition availability, permission handling, and accuracy vary by browser and device.
 
-Manual command examples:
+Voice Command Demonstration
 
-- `Add 200 rupees to Ramesh`
-- `Ramesh paid 100 rupees`
-- `How much does Ramesh owe?`
-- `Ramesh ke naam 200 rupaye udhaar likho`
+Try these voice commands in BoliHisab:
+
+1. "Create a customer account named Anshuman Gatla."
+2. "Anshuman Gatla ko paanch sau rupaye udhaar do."
+3. "How much does Rohit Sharma owe?"
+4. "Anshuman Gatla ne do sau rupaye wapas diye."
+5. "How much does Anshuman Gatla owe?"
+6. "Create a new customer account named Rohit Verma."
+7. "Show pending customers."
+
 - `Ramesh ne 100 rupaye diye`
 
 The text command field is always available.
@@ -122,9 +129,6 @@ submission/
 - A single SQLite database is suitable for a local shop or demo, not distributed multi-server deployment.
 - Browser speech synthesis availability also varies.
 
-## Public repository safety
-
-Do not commit `.env`, `*.db`, database backups, virtual environments, or test data containing real personal information. The `.gitignore` and `.dockerignore` exclude these files.
 
 ## Screenshots
 
