@@ -226,11 +226,11 @@ def health():
 def create_customer_api():
     data = api_json()
     name = re.sub(r"\s+", " ", str(data.get("name", "")).strip())
-    phone = re.sub(r"[^0-9+ -]", "", str(data.get("phone", ""))).strip()
+    phone = str(data.get("phone", "") or "")
     if not name or len(name) > 100:
         return error("Enter a valid customer name (maximum 100 characters).")
-    if len(phone) > 30:
-        return error("Phone number is too long.")
+    if phone and not re.fullmatch(r"[6-9][0-9]{9}", phone):
+        return error("Phone number must contain exactly 10 digits and start with 6, 7, 8, or 9.")
     with db_session(DATABASE) as db:
         existing = db.execute("SELECT * FROM customers WHERE lower(trim(name))=?", (name.casefold(),)).fetchone()
         if existing:
