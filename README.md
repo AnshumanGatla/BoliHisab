@@ -5,7 +5,7 @@ BoliHisab is a voice-first udhaar khata for Indian kirana shops. It maintains cu
 Project Links
 
 - Live Demo URL:  https://bolihisab.onrender.com/
-- Demo Video (YouTube): https://youtu.be/YzgMb9UvVog
+- Demo Video (YouTube): https://youtu.be/GdAoz3J0MJw⁠
 
 ## Features
 
