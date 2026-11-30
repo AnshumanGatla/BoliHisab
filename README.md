@@ -132,4 +132,28 @@ submission/
 
 ## Screenshots
 
-Add genuine application screenshots to this section after running the application locally. Do not use mock or simulated screenshots.
+## Application Screenshots
+
+### 1. Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Customer Creation
+![Customer Creation](screenshots/customer-creation.png)
+
+### 3. Existing Customer Account
+![Existing Customer Account](screenshots/existing-customer-account.png)
+
+### 4. Credit Transaction
+![Credit Transaction](screenshots/credit-transaction.png)
+
+### 5. Repayment Transaction
+![Repayment Transaction](screenshots/repayment-transaction.png)
+
+### 6. Customer List
+![Customer List](screenshots/customer-list.png)
+
+### 7. Customer Ledger
+![Customer Ledger](screenshots/customer-ledger.png)
+
+### 8. Filtered Customer Ledger
+![Filtered Customer Ledger](screenshots/customer-ledger-filtered.png)
